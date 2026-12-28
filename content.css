@@ -1,0 +1,8 @@
+/* 拾句 Gleaner：已收录文字的高亮颜色 */
+::highlight(gleaner) {
+  background-color: rgba(251, 146, 60, 0.35);
+  text-decoration: underline;
+  text-decoration-color: rgba(194, 65, 12, 0.8);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "拾句 Gleaner",
+  "version": "0.4.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvcStJVR5x5e5o79Jqm//+6heZ5MickPWsBT1dwUidoYHcupY9ux1eOe50YV1AJggszBGnSzYm1MB/tUwyo/SlITdEOqDIZq6Si3dfNnzPNRJvbYxgrqkdPQb6Bav06fLhTaiW+3mUa4P9Y5owQaNj28+Yy6gWA1e+TwrRc8bHndKWky3526KjZkaMNQ81bAd3ORrbWWJ5bre4whVY20ugf8ZqIrYq+IObHj6gX/ljXoRNfNbbPJYSUpvIDP3oossbYqZsJsn3VNnemiZGUFt2JC5deFwnKj+qPaFtDG/oZfig7RIjvXHaAGTgKlzP5GhKO4V5zN1CWlGNy6VwnPBFwIDAQAB",
+  "description": "从 AI 对话里挑出你想要的句子，收进篮子，直接改写、排序，用本机的 Claude Code 在侧边栏整理成长文。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "sidePanel",
+    "scripting",
+    "activeTab",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.doubao.com/*",
+        "https://www.kimi.com/*",
+        "https://kimi.moonshot.cn/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "打开拾句篮子",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "commands": {
+    "add-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "把选中的文字加入篮子（在任何网页都能用）"
+    }
+  }
+}

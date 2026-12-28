@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>拾句</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>拾句</h1>
+      <button id="btn-settings" class="icon" title="设置">⚙</button>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="snips">摘录 <span id="count" class="pill">0</span></button>
+      <button class="tab" data-view="draft">整理稿 <span id="draft-dot" class="dot" hidden></span></button>
+    </nav>
+  </header>
+
+  <!-- 摘录 -->
+  <section id="view-snips" class="view active">
+    <div class="toolbar">
+      <button id="btn-rewrite" class="primary grow">整理成长文 →</button>
+      <button id="btn-copy-snips" title="把所有摘录正文复制出来，不带来源和时间">复制全部</button>
+      <button id="btn-clear" class="danger">清空</button>
+    </div>
+    <main id="list"></main>
+    <div id="empty" class="empty">
+      <p>还没有摘录。</p>
+      <p>在 Claude 里<b>选中一段文字</b>，然后：</p>
+      <p>点旁边浮出的「＋ 拾句」<br>或按 <kbd class="key-label">⌥S</kbd></p>
+      <p class="hint">其他网页：右键「加入拾句篮子」</p>
+    </div>
+  </section>
+
+  <!-- 整理稿 -->
+  <section id="view-draft" class="view">
+    <div class="toolbar">
+      <button id="btn-regen" class="primary grow">重新整理</button>
+      <button id="btn-stop" class="danger" hidden>停止</button>
+      <button id="btn-copy-draft">复制</button>
+      <button id="btn-download-draft">下载 .md</button>
+    </div>
+    <div id="draft-status" class="status"></div>
+    <div id="draft-stale" class="notice" hidden>摘录有改动，点「重新整理」可以更新这份整理稿。</div>
+    <div id="setup" class="setup" hidden>
+      <b>第一次用，需要装一次「本地连接」</b>
+      <p>这样扩展才能调用你电脑上的 Claude Code。只需要做一次：</p>
+      <ol>
+        <li>打开「终端」(Terminal)</li>
+        <li>输入 <code>bash</code> 和一个空格</li>
+        <li>把拾句文件夹里的 <code>install.sh</code> 拖进终端窗口，回车</li>
+        <li>看到「安装完成」后，回来点下面的按钮</li>
+      </ol>
+      <p class="hint">需要先装好并登录 Claude Code（在终端运行 <code>claude</code> 能用就行）。</p>
+      <button id="btn-retry" class="primary">我装好了，重试</button>
+    </div>
+    <textarea id="draft" class="draft" spellcheck="false" placeholder="整理稿会出现在这里。在「摘录」里点「整理成长文」开始。"></textarea>
+    <button id="btn-undo" class="link" hidden>↶ 恢复上一版</button>
+  </section>
+
+  <!-- 设置 -->
+  <section id="view-settings" class="view">
+    <div class="settings">
+      <h2>本地连接</h2>
+      <p class="hint">整理稿由你电脑上的 Claude Code 生成，用的是你的 Claude 订阅额度，不需要 API Key，也不会在 claude.ai 里多出聊天记录。</p>
+      <div class="conn-row">
+        <span id="conn-status" class="conn">还没检查</span>
+        <button id="btn-check">检查连接</button>
+      </div>
+
+      <label>模型</label>
+      <select id="model">
+        <option value="">跟随 Claude Code 默认</option>
+        <option value="sonnet">Sonnet（快，适合日常整理）</option>
+        <option value="opus">Opus（质量最好，额度消耗更多）</option>
+        <option value="haiku">Haiku（最快）</option>
+      </select>
+
+      <label>整理要求 <button id="btn-reset-prompt" class="link small">恢复默认</button></label>
+      <textarea id="instructions" rows="10" spellcheck="false"></textarea>
+
+      <div class="toolbar end">
+        <button id="btn-cancel-settings">返回</button>
+        <button id="btn-save-settings" class="primary">保存</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
